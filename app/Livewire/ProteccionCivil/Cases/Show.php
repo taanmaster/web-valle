@@ -38,6 +38,8 @@ class Show extends Component
 
     public $paymentAmount = '';
 
+    public $paymentLegalBasis = '';
+
     public $paymentNote = 'Tu entero está listo. Acude a pagar a las oficinas de Protección Civil para continuar.';
 
     public $showPaymentOrder = false;
@@ -240,13 +242,15 @@ class Show extends Component
         $this->validate([
             'paymentAmount' => 'required|numeric|min:0.01',
             'paymentConcept' => 'required|string|max:255',
+            'paymentLegalBasis' => 'required|string|max:2000',
             'paymentNote' => 'required|string|max:1000',
-        ], [], ['paymentAmount' => 'monto', 'paymentConcept' => 'concepto', 'paymentNote' => 'nota al ciudadano']);
+        ], [], ['paymentAmount' => 'monto', 'paymentConcept' => 'concepto', 'paymentLegalBasis' => 'fundamento legal', 'paymentNote' => 'nota al ciudadano']);
 
         $this->case->update([
             'status' => 'entero_generado',
             'payment_order_folio' => $this->case->payment_order_folio_preview,
             'payment_order_concept' => $this->paymentConcept,
+            'payment_order_legal_basis' => $this->paymentLegalBasis,
             'payment_order_amount' => $this->paymentAmount,
             'payment_order_note' => $this->paymentNote,
             'payment_order_generated_at' => now(),
@@ -440,7 +444,7 @@ class Show extends Component
             'responsible' => $this->case->logs->whereNotNull('user_id')->first()?->user?->name ?? $this->case->creator?->name,
             'canSchedule' => $this->canScheduleInspection(),
             'inspectors' => $this->showInspectionModal
-                ? User::role('inspector_proteccion_civil')->orderBy('name')->get(['id', 'name'])
+                ? User::whereHas('roles', fn ($q) => $q->where('name', 'inspector_proteccion_civil'))->orderBy('name')->get(['id', 'name'])
                 : collect(),
         ]);
     }

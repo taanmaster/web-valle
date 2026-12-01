@@ -2,7 +2,7 @@
 @php $periods = $stall->unpaid_periods; $total = $stall->debt; @endphp
 <div class="modal-body px-5 pb-5 mk-print-area">
     <div class="d-flex align-items-center gap-3 border-bottom border-2 mk-border pb-3">
-        <span class="mk-seal">VS</span>
+        <img src="{{ asset('front/img/logo-valle.png') }}" alt="Valle de Santiago" height="48">
         <div>
             <p class="mk-eyebrow mb-0">Municipio de Valle de Santiago, Gto.</p>
             <h5 class="mb-0">Aviso de adeudo · Mercado Municipal</h5>

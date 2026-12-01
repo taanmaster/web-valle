@@ -51,6 +51,7 @@ class CivilProtectionCase extends Model
         'submitted_at',
         'payment_order_folio',
         'payment_order_concept',
+        'payment_order_legal_basis',
         'payment_order_amount',
         'payment_order_note',
         'payment_order_generated_at',

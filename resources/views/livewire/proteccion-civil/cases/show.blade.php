@@ -231,6 +231,7 @@
                             <div>
                                 <p class="font-monospace fw-semibold mb-0">{{ $case->payment_order_folio }}</p>
                                 <small class="d-block">{{ $case->payment_order_concept }}</small>
+                                @if ($case->payment_order_legal_basis)<small class="d-block text-muted">Fundamento: {{ $case->payment_order_legal_basis }}</small>@endif
                                 <small class="text-muted">Generado {{ $case->payment_order_generated_at->format('d/m/Y H:i') }}</small>
                             </div>
                             <div class="d-flex align-items-center gap-3 flex-shrink-0">
@@ -280,6 +281,11 @@
                                     <label class="pc-label">Concepto *</label>
                                     <input type="text" wire:model="paymentConcept" class="form-control form-control-sm">
                                     @error('paymentConcept')<small class="text-danger">{{ $message }}</small>@enderror
+                                </div>
+                                <div class="col-12">
+                                    <label class="pc-label">Fundamento legal *</label>
+                                    <textarea wire:model="paymentLegalBasis" rows="2" class="form-control form-control-sm" placeholder="Artículos y ordenamientos que sustentan el cobro"></textarea>
+                                    @error('paymentLegalBasis')<small class="text-danger">{{ $message }}</small>@enderror
                                 </div>
                                 <div class="col-12">
                                     <label class="pc-label">Nota al ciudadano *</label>

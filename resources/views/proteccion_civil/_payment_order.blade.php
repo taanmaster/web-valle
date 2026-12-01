@@ -24,6 +24,9 @@
             <tr><td class="text-muted w-25">Expediente</td><td class="fw-semibold">{{ $case->folio }}</td></tr>
             <tr><td class="text-muted">Contribuyente</td><td class="fw-semibold">{{ $case->applicant_name }}</td></tr>
             <tr><td class="text-muted">Concepto</td><td class="fw-semibold">{{ $case->payment_order_concept }}</td></tr>
+            @if ($case->payment_order_legal_basis)
+                <tr><td class="text-muted">Fundamento legal</td><td>{{ $case->payment_order_legal_basis }}</td></tr>
+            @endif
             <tr><td class="text-muted">Importe</td><td class="fw-semibold">${{ number_format($case->payment_order_amount, 2) }}</td></tr>
             <tr><td class="text-muted">Fecha de emisión</td><td class="fw-semibold">{{ $case->payment_order_generated_at->format('d/m/Y H:i') }}</td></tr>
         </tbody>

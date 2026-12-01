@@ -61,6 +61,10 @@
                 <label class="pc-label">Descripción breve * · se muestra al ciudadano en su perfil</label>
                 <textarea wire:model.live.debounce.300ms="description" rows="2" class="form-control mb-3"></textarea>
 
+                <label class="pc-label">Aviso</label>
+                <textarea wire:model.live.debounce.300ms="notice" rows="2" class="form-control mb-3" placeholder="Aviso para el ciudadano sobre este trámite (opcional)"></textarea>
+                @error('notice')<small class="text-danger d-block mb-3">{{ $message }}</small>@enderror
+
                 <div class="row g-3">
                     <div class="col-md-4">
                         <label class="pc-label">Prefijo de folio *</label>

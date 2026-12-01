@@ -30,6 +30,7 @@ class CivilProtectionProcedure extends Model
         'name',
         'type',
         'description',
+        'notice',
         'folio_prefix',
         'validity_days',
         'is_published',

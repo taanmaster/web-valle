@@ -18,6 +18,8 @@ class Form extends Component
 
     public $description = '';
 
+    public $notice = '';
+
     public $folio_prefix = '';
 
     public $validity_days = 365;
@@ -35,7 +37,7 @@ class Form extends Component
     {
         if ($procedure?->exists) {
             $this->procedure = $procedure;
-            $this->fill($procedure->only(['name', 'type', 'description', 'folio_prefix', 'validity_days', 'is_published']));
+            $this->fill($procedure->only(['name', 'type', 'description', 'notice', 'folio_prefix', 'validity_days', 'is_published']));
             $this->requirements = $procedure->requirements
                 ->map(fn ($r) => $r->only(['name', 'instructions', 'is_required', 'formats', 'requires_original', 'is_fixed']))
                 ->all();
@@ -125,6 +127,7 @@ class Form extends Component
             'name' => 'required|string|max:255',
             'type' => 'required|in:'.implode(',', array_keys(CivilProtectionProcedure::TYPES)),
             'description' => 'required|string|max:1000',
+            'notice' => 'nullable|string|max:2000',
             'folio_prefix' => [
                 'required', 'alpha', 'min:2', 'max:5',
                 Rule::unique('civil_protection_procedures', 'folio_prefix')->ignore($this->procedure?->id),
@@ -140,6 +143,7 @@ class Form extends Component
         ], [
             'name' => 'nombre del trámite',
             'description' => 'descripción breve',
+            'notice' => 'aviso',
             'folio_prefix' => 'prefijo de folio',
             'validity_days' => 'vigencia',
             'requirements.*.name' => 'documento',
@@ -150,6 +154,7 @@ class Form extends Component
                 'name' => $this->name,
                 'type' => $this->type,
                 'description' => $this->description,
+                'notice' => $this->notice ?: null,
                 'validity_days' => $this->validity_days,
                 'is_published' => $this->is_published,
             ];

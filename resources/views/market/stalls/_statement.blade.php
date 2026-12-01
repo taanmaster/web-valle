@@ -2,7 +2,7 @@
 <div class="modal-body px-5 pb-5 mk-print-area">
     <div class="d-flex justify-content-between align-items-center border-bottom border-2 mk-border pb-3">
         <div class="d-flex align-items-center gap-3">
-            <span class="mk-seal">VS</span>
+            <img src="{{ asset('front/img/logo-valle.png') }}" alt="Valle de Santiago" height="48">
             <div>
                 <p class="mk-eyebrow mb-0">Municipio de Valle de Santiago, Gto. · Mercado Municipal</p>
                 <h5 class="mb-0">Estado de cuenta {{ $year }}</h5>
